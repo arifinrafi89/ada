@@ -45,3 +45,9 @@
 
 [suppress_variable]
   symbol_name_regexp = ^_Z(GV)?N3ada22url_search_params_iter.*5EMPTYE$
+
+# Header-inline url_search_params::set. Like the destructor above, libada only
+# exports a copy when the compiler chooses not to inline it into
+# ada_search_params_set; callers instantiate it from the headers.
+[suppress_function]
+  symbol_name = _ZN3ada17url_search_params3setESt17basic_string_viewIcSt11char_traitsIcEES4_
